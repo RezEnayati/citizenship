@@ -5,8 +5,7 @@ import { SignInButton, UserButton, useUser } from "@clerk/nextjs";
 import { Flag } from "lucide-react";
 import { useTestVersion } from "@/components/test-version-provider";
 import { Badge } from "@/components/ui/badge";
-
-const HAS_CLERK = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+import { HAS_CLERK } from "@/lib/auth-config";
 
 export function SiteHeader() {
   const { testVersion, ready } = useTestVersion();

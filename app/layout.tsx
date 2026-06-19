@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Vazirmatn } from "next/font/google";
-import { ClerkProvider } from "@clerk/nextjs";
+import { ClerkProviderOptional } from "@/components/clerk-provider-optional";
 import { TestVersionProvider } from "@/components/test-version-provider";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
@@ -46,12 +46,12 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="bg-background text-foreground min-h-full flex flex-col font-sans">
-        <ClerkProvider>
+        <ClerkProviderOptional>
           <TestVersionProvider>
             <SiteHeader />
             <div className="flex-1 flex flex-col">{children}</div>
           </TestVersionProvider>
-        </ClerkProvider>
+        </ClerkProviderOptional>
       </body>
     </html>
   );
